@@ -173,7 +173,7 @@ ui_dispatch of [V.root, {"type": "mouseup", "button": 1, "x": rx_hi, "y": tv.ry 
 
 # The state panel followed the gesture.
 lb1 is V.node_lbs["1"]
-check of ["the state panel follows the scrub", substr of [lb1.text, 0, 7], "node 1:"]
+check of ["the state panel follows the scrub", lb1.text[:min of [7, len of lb1.text]], "node 1:"]
 panel_matches is 1
 stc is viz_state_at of [res.records, res.ids, V.tl.cursor]
 for id in res.ids:
