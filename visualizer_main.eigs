@@ -4,9 +4,7 @@
 #                                    [--apply-period P] [--adversary]
 #                                    [--dump]
 #
-# Without --dump: opens the timeline UI (needs the gfx build of a runtime
-# whose lib carries the timeline widget — EigenScript main post-v0.36.0;
-# on the v0.36.0 pin the UI path fails loudly at the timeline call).
+# Without --dump, opens the timeline UI using the runtime's gfx support.
 #
 # --dump: run viz_collect and print the record stream in the CLI's exact
 # `VIZ ` line format, nothing else — no ui lib, no gfx, runs on any

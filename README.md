@@ -77,9 +77,10 @@ re-derives role/term at that instant from the recorded history. Because the
 sim is a pure function of the seed, re-reading the record stream *is* the
 byte-for-byte replay; `--dump` prints the collected stream in the CLI's `VIZ`
 format and `test/run.sh` diffs it against `--viz-events` (so the UI can never
-show a run that differs from the headless one). The timeline widget ships in
-EigenScript's `lib/ui` since v0.37.0, so the pinned CI runs the full headless
-UI test alongside the collection oracle (on an older runtime it SKIPs).
+show a run that differs from the headless one). CI requires the pinned
+timeline widget and runs the headless visualizer test on every invocation.
+The test presses, drags and releases the scrubber through the real UI
+dispatcher. A missing widget or a failed UI test fails the suite.
 
 ## Status
 

@@ -1,8 +1,7 @@
 # Visualizer UI driven headlessly (issue #18, slice 3) — the upstream
 # tests/test_ui.eigs pattern: gfx stubbed, lib/ui.eigs loaded for real,
-# real event dicts through ui_dispatch. DEV-BINARY ONLY: needs a runtime
-# whose lib carries the timeline widget (EigenScript main post-v0.36.0);
-# test/run.sh probes for it and SKIPs this file on the v0.36.0 pin.
+# real event dicts through ui_dispatch. The pinned runtime includes the
+# timeline widget, so this runs on every suite invocation.
 #
 # What is bound here:
 #   - the mapping (viz_build_timeline): every record -> a marker carrying
