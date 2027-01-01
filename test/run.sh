@@ -6,11 +6,16 @@ EIGS="${EIGS:-./eigs}"
 fail=0
 
 unit () { # name file marker
-  local out; out="$("$EIGS" "$2" 2>/dev/null)"
-  if printf '%s\n' "$out" | grep -q -- "$3"; then
+  local out rc last
+  out="$("$EIGS" "$2" 2>"$sim_err")"; rc=$?
+  last="${out##*$'\n'}"
+  if [ "$rc" -eq 0 ] && [ "$last" = "$3" ]; then
     echo "PASS: $1"
   else
-    echo "FAIL: $1"; printf '%s\n' "$out" | tail -5; fail=1
+    echo "FAIL: $1 (exit=$rc, expected last line: $3)"
+    printf '%s\n' "$out" | tail -5
+    tail -n 3 "$sim_err" | sed 's/^/    stderr: /'
+    fail=1
   fi
 }
 
@@ -161,14 +166,10 @@ elif [ "${va:-0}" -ne 1 ] || [ "${vn:-0}" -ne "$((va + vs))" ]; then
 else
   echo "PASS: visualizer tape N-records=$vn (args=$va source=$vs)"
 fi
-# (c) The UI itself, driven headlessly — dev-binary only until the
-# timeline widget (#842) reaches a release pin; the probe SKIPs it on
-# the v0.36.0 pin instead of failing CI.
-if "$EIGS" test/probe_timeline.eigs >/dev/null 2>&1; then
-  unit "visualizer UI (headless dispatch)" test/test_viz_ui.eigs "viz ui: all passed"
-else
-  echo "SKIP: visualizer UI (timeline widget not in this runtime's lib — dev binary only until the next release cut)"
-fi
+# (c) The UI uses the pinned timeline widget. Check the library and the
+# visualizer independently so a failed probe cannot skip dispatch (#51).
+unit "timeline widget" test/probe_timeline.eigs "timeline: present"
+unit "visualizer UI (headless dispatch)" test/test_viz_ui.eigs "viz ui: all passed"
 
 echo "--- M4 chaos sweep + minimal-reproducing-seed reporting ---"
 # Fault OFF: the correct port must survive the whole sweep clean, and the

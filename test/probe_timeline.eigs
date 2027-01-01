@@ -1,8 +1,5 @@
-# Capability probe: does this runtime's lib/ui.eigs carry the timeline
-# widget (#842, post-v0.36.0)? Exit 0 = yes. test/run.sh gates the
-# visualizer UI test on this, so the pinned CI binary SKIPs instead of
-# failing — the rung-2 decoupling shape: the UI develops against the dev
-# binary and goes live on pins at the next release cut.
+# Construct the timeline widget from the runtime's library (#842).
+# This is a required smoke test alongside the visualizer's dispatch checks.
 define gfx_open(args) as:
     return 1
 
